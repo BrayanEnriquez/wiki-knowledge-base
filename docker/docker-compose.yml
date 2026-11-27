@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+
+  db:
+    image: postgres:14
+
+    restart: always
+
+    environment:
+      POSTGRES_DB: wiki
+      POSTGRES_USER: wiki
+      POSTGRES_PASSWORD: wiki123
+
+  wiki:
+
+    image: ghcr.io/requarks/wiki:2
+
+    restart: always
+
+    ports:
+      - "80:3000"
+
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: wiki
+      DB_PASS: wiki123
+      DB_NAME: wiki
